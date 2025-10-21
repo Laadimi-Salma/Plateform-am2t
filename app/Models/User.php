@@ -48,15 +48,4 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-
-    // Relations
-    public function etudiant()
-    {
-        return $this->hasOne(Etudiant::class);
-    }
-
-    public function formateur()
-    {
-        return $this->hasOne(Formateur::class);
-    }
 }

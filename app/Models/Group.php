@@ -23,10 +23,4 @@ class Group extends Model
     protected $casts = [
         'dateCreation' => 'datetime'
     ];
-
-    // Relations
-    public function formation()
-    {
-        return $this->belongsTo(Formation::class, 'formation_id', 'id_formation');
-    }
 }

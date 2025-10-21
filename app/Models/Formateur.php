@@ -29,10 +29,4 @@ class Formateur extends Model
         'email_verified_at' => 'datetime',
         'salaire' => 'decimal:2'
     ];
-
-    // Relation avec User
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
 }

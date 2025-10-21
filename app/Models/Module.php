@@ -20,10 +20,4 @@ class Module extends Model
         'supports',
         'statut'
     ];
-
-    // Relations
-    public function formation()
-    {
-        return $this->belongsTo(Formation::class, 'formation_id', 'id_formation');
-    }
 }

@@ -28,10 +28,4 @@ class Etudiant extends Model
         'dateNaissance' => 'date',
         'dateInscription' => 'datetime'
     ];
-
-    // Relation avec User
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
 }

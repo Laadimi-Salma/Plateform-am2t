@@ -39,20 +39,4 @@ class Payment extends Model
         'montant_restant' => 'decimal:2',
         'montant_restant_payable' => 'decimal:2'
     ];
-
-    // Relations
-    public function etudiant()
-    {
-        return $this->belongsTo(Etudiant::class, 'etudiant_id');
-    }
-
-    public function formation()
-    {
-        return $this->belongsTo(Formation::class, 'formation_id');
-    }
-
-    public function assistant()
-    {
-        return $this->belongsTo(User::class, 'assistant_id');
-    }
 }

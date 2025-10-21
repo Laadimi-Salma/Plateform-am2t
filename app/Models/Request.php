@@ -26,10 +26,4 @@ class Request extends Model
         'dateDemande' => 'datetime',
         'dateTraitement' => 'datetime'
     ];
-
-    // Relations
-    public function student()
-    {
-        return $this->belongsTo(Student::class, 'étudiant_id', 'id_étudiant');
-    }
 }

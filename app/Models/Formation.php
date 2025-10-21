@@ -31,15 +31,4 @@ class Formation extends Model
         'certificat' => 'boolean',
         'tarif' => 'decimal:2'
     ];
-
-    // Relations
-    public function groupes()
-    {
-        return $this->hasMany(Group::class, 'formation_id');
-    }
-
-    public function modules()
-    {
-        return $this->hasMany(Module::class, 'formation_id');
-    }
 }

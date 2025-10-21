@@ -30,15 +30,4 @@ class Proposition extends Model
         'date_proposition' => 'datetime',
         'date_traitement' => 'datetime'
     ];
-
-    // Relations
-    public function proposeePar()
-    {
-        return $this->belongsTo(User::class, 'propose_par_id');
-    }
-
-    public function valideePar()
-    {
-        return $this->belongsTo(User::class, 'valide_par_id');
-    }
 }

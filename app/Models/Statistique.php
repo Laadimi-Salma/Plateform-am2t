@@ -49,10 +49,4 @@ class Statistique extends Model
         'paiementsRecus' => 'decimal:2',
         'tauxRecouvrement' => 'decimal:2'
     ];
-
-    // Relations
-    public function generePar()
-    {
-        return $this->belongsTo(User::class, 'genere_par_id');
-    }
 }
