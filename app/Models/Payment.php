@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Payment extends Model
 {
@@ -39,4 +40,19 @@ class Payment extends Model
         'montant_restant' => 'decimal:2',
         'montant_restant_payable' => 'decimal:2'
     ];
+
+    public function etudiant(): BelongsTo
+    {
+        return $this->belongsTo(Etudiant::class, 'etudiant_id');
+    }
+
+    public function formation(): BelongsTo
+    {
+        return $this->belongsTo(Formation::class, 'formation_id', 'id_formation');
+    }
+
+    public function assistant(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assistant_id');
+    }
 }

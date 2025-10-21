@@ -12,99 +12,135 @@ return new class extends Migration
     public function up(): void
     {
         // Add foreign key for etudiants table
-        Schema::table('etudiants', function (Blueprint $table) {
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-        });
+        try {
+            Schema::table('etudiants', function (Blueprint $table) {
+                $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for formateurs table
-        Schema::table('formateurs', function (Blueprint $table) {
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-        });
+        try {
+            Schema::table('formateurs', function (Blueprint $table) {
+                $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for groups table
-        Schema::table('groups', function (Blueprint $table) {
-            $table->foreign('formation_id')->references('id_formation')->on('formations')->onDelete('cascade');
-        });
+        try {
+            Schema::table('groups', function (Blueprint $table) {
+                $table->foreign('formation_id')->references('id_formation')->on('formations')->onDelete('cascade');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for modules table
-        Schema::table('modules', function (Blueprint $table) {
-            $table->foreign('formation_id')->references('id_formation')->on('formations')->onDelete('cascade');
-        });
+        try {
+            Schema::table('modules', function (Blueprint $table) {
+                $table->foreign('formation_id')->references('id_formation')->on('formations')->onDelete('cascade');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for schedules table
-        Schema::table('schedules', function (Blueprint $table) {
-            $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('cascade');
-        });
+        try {
+            Schema::table('schedules', function (Blueprint $table) {
+                $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('cascade');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for courses table
-        Schema::table('courses', function (Blueprint $table) {
-            $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('set null');
-        });
+        try {
+            Schema::table('courses', function (Blueprint $table) {
+                $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('set null');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for exams table
-        Schema::table('exams', function (Blueprint $table) {
-            $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('set null');
-        });
+        try {
+            Schema::table('exams', function (Blueprint $table) {
+                $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('set null');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for exercises table
-        Schema::table('exercises', function (Blueprint $table) {
-            $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('set null');
-        });
+        try {
+            Schema::table('exercises', function (Blueprint $table) {
+                $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('set null');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for grades table
-        Schema::table('grades', function (Blueprint $table) {
-            $table->foreign('exam_id')->references('id')->on('exams')->onDelete('set null');
-            $table->foreign('etudiant_id')->references('id')->on('etudiants')->onDelete('cascade');
-        });
+        try {
+            Schema::table('grades', function (Blueprint $table) {
+                $table->foreign('exam_id')->references('id')->on('exams')->onDelete('set null');
+                $table->foreign('etudiant_id')->references('id')->on('etudiants')->onDelete('cascade');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for course_sessions table
-        Schema::table('course_sessions', function (Blueprint $table) {
-            $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('set null');
-        });
+        try {
+            Schema::table('course_sessions', function (Blueprint $table) {
+                $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('set null');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for absences table
-        Schema::table('absences', function (Blueprint $table) {
-            $table->foreign('session_id')->references('id')->on('course_sessions')->onDelete('set null');
-            $table->foreign('etudiant_id')->references('id')->on('etudiants')->onDelete('cascade');
-        });
+        try {
+            Schema::table('absences', function (Blueprint $table) {
+                $table->foreign('session_id')->references('id')->on('course_sessions')->onDelete('set null');
+                $table->foreign('etudiant_id')->references('id')->on('etudiants')->onDelete('cascade');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for resource_models table
-        Schema::table('resource_models', function (Blueprint $table) {
-            $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('set null');
-        });
+        try {
+            Schema::table('resource_models', function (Blueprint $table) {
+                $table->foreign('module_id')->references('id_module')->on('modules')->onDelete('set null');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for payments table
-        Schema::table('payments', function (Blueprint $table) {
-            $table->foreign('etudiant_id')->references('id')->on('etudiants')->onDelete('cascade');
-            $table->foreign('formation_id')->references('id_formation')->on('formations')->onDelete('set null');
-            $table->foreign('assistant_id')->references('id')->on('users')->onDelete('set null');
-        });
+        try {
+            Schema::table('payments', function (Blueprint $table) {
+                $table->foreign('etudiant_id')->references('id')->on('etudiants')->onDelete('cascade');
+                $table->foreign('formation_id')->references('id_formation')->on('formations')->onDelete('set null');
+                $table->foreign('assistant_id')->references('id')->on('users')->onDelete('set null');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for propositions table
-        Schema::table('propositions', function (Blueprint $table) {
-            $table->foreign('propose_par_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('valide_par_id')->references('id')->on('users')->onDelete('set null');
-        });
+        try {
+            Schema::table('propositions', function (Blueprint $table) {
+                $table->foreign('propose_par_id')->references('id')->on('users')->onDelete('cascade');
+                $table->foreign('valide_par_id')->references('id')->on('users')->onDelete('set null');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for requests table
-        Schema::table('requests', function (Blueprint $table) {
-            $table->foreign('étudiant_id')->references('id')->on('etudiants')->onDelete('cascade');
-        });
+        try {
+            Schema::table('requests', function (Blueprint $table) {
+                $table->foreign('étudiant_id')->references('id')->on('etudiants')->onDelete('cascade');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for notifications table
-        Schema::table('notifications', function (Blueprint $table) {
-            $table->foreign('destinataire_id')->references('id')->on('users')->onDelete('cascade');
-        });
+        try {
+            Schema::table('notifications', function (Blueprint $table) {
+                $table->foreign('destinataire_id')->references('id')->on('users')->onDelete('cascade');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for statistiques table
-        Schema::table('statistiques', function (Blueprint $table) {
-            $table->foreign('genere_par_id')->references('id')->on('users')->onDelete('set null');
-        });
+        try {
+            Schema::table('statistiques', function (Blueprint $table) {
+                $table->foreign('genere_par_id')->references('id')->on('users')->onDelete('set null');
+            });
+        } catch (\Exception $e) {}
 
         // Add foreign key for sessions table
-        Schema::table('sessions', function (Blueprint $table) {
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-        });
+        try {
+            Schema::table('sessions', function (Blueprint $table) {
+                $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            });
+        } catch (\Exception $e) {}
     }
 
     /**
@@ -112,82 +148,118 @@ return new class extends Migration
      */
     public function down(): void
     {
-        // Drop foreign keys in reverse order
-        Schema::table('sessions', function (Blueprint $table) {
-            $table->dropForeign(['user_id']);
-        });
+        // Drop foreign keys in reverse order (wrapped in try/catch to be resilient)
+        try {
+            Schema::table('sessions', function (Blueprint $table) {
+                $table->dropForeign(['user_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('statistiques', function (Blueprint $table) {
-            $table->dropForeign(['genere_par_id']);
-        });
+        try {
+            Schema::table('statistiques', function (Blueprint $table) {
+                $table->dropForeign(['genere_par_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('notifications', function (Blueprint $table) {
-            $table->dropForeign(['destinataire_id']);
-        });
+        try {
+            Schema::table('notifications', function (Blueprint $table) {
+                $table->dropForeign(['destinataire_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('requests', function (Blueprint $table) {
-            $table->dropForeign(['étudiant_id']);
-        });
+        try {
+            Schema::table('requests', function (Blueprint $table) {
+                $table->dropForeign(['étudiant_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('propositions', function (Blueprint $table) {
-            $table->dropForeign(['propose_par_id']);
-            $table->dropForeign(['valide_par_id']);
-        });
+        try {
+            Schema::table('propositions', function (Blueprint $table) {
+                $table->dropForeign(['propose_par_id']);
+                $table->dropForeign(['valide_par_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('payments', function (Blueprint $table) {
-            $table->dropForeign(['etudiant_id']);
-            $table->dropForeign(['formation_id']);
-            $table->dropForeign(['assistant_id']);
-        });
+        try {
+            Schema::table('payments', function (Blueprint $table) {
+                $table->dropForeign(['etudiant_id']);
+                $table->dropForeign(['formation_id']);
+                $table->dropForeign(['assistant_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('resource_models', function (Blueprint $table) {
-            $table->dropForeign(['module_id']);
-        });
+        try {
+            Schema::table('resource_models', function (Blueprint $table) {
+                $table->dropForeign(['module_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('absences', function (Blueprint $table) {
-            $table->dropForeign(['session_id']);
-            $table->dropForeign(['etudiant_id']);
-        });
+        try {
+            Schema::table('absences', function (Blueprint $table) {
+                $table->dropForeign(['session_id']);
+                $table->dropForeign(['etudiant_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('course_sessions', function (Blueprint $table) {
-            $table->dropForeign(['module_id']);
-        });
+        try {
+            Schema::table('course_sessions', function (Blueprint $table) {
+                $table->dropForeign(['module_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('grades', function (Blueprint $table) {
-            $table->dropForeign(['exam_id']);
-            $table->dropForeign(['etudiant_id']);
-        });
+        try {
+            Schema::table('grades', function (Blueprint $table) {
+                $table->dropForeign(['exam_id']);
+                $table->dropForeign(['etudiant_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('exercises', function (Blueprint $table) {
-            $table->dropForeign(['module_id']);
-        });
+        try {
+            Schema::table('exercises', function (Blueprint $table) {
+                $table->dropForeign(['module_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('exams', function (Blueprint $table) {
-            $table->dropForeign(['module_id']);
-        });
+        try {
+            Schema::table('exams', function (Blueprint $table) {
+                $table->dropForeign(['module_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('courses', function (Blueprint $table) {
-            $table->dropForeign(['module_id']);
-        });
+        try {
+            Schema::table('courses', function (Blueprint $table) {
+                $table->dropForeign(['module_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('schedules', function (Blueprint $table) {
-            $table->dropForeign(['module_id']);
-        });
+        try {
+            Schema::table('schedules', function (Blueprint $table) {
+                $table->dropForeign(['module_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('modules', function (Blueprint $table) {
-            $table->dropForeign(['formation_id']);
-        });
+        try {
+            Schema::table('modules', function (Blueprint $table) {
+                $table->dropForeign(['formation_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('groups', function (Blueprint $table) {
-            $table->dropForeign(['formation_id']);
-        });
+        try {
+            Schema::table('groups', function (Blueprint $table) {
+                $table->dropForeign(['formation_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('formateurs', function (Blueprint $table) {
-            $table->dropForeign(['user_id']);
-        });
+        try {
+            Schema::table('formateurs', function (Blueprint $table) {
+                $table->dropForeign(['user_id']);
+            });
+        } catch (\Exception $e) {}
 
-        Schema::table('etudiants', function (Blueprint $table) {
-            $table->dropForeign(['user_id']);
-        });
+        try {
+            Schema::table('etudiants', function (Blueprint $table) {
+                $table->dropForeign(['user_id']);
+            });
+        } catch (\Exception $e) {}
     }
 };

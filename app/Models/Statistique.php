@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Statistique extends Model
 {
@@ -49,4 +50,9 @@ class Statistique extends Model
         'paiementsRecus' => 'decimal:2',
         'tauxRecouvrement' => 'decimal:2'
     ];
+
+    public function generePar(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'genere_par_id');
+    }
 }

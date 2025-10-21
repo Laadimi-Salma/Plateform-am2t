@@ -6,6 +6,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class User extends Authenticatable
 {
@@ -48,4 +51,49 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Relations
+    public function etudiant(): HasOne
+    {
+        return $this->hasOne(Etudiant::class);
+    }
+
+    public function formateur(): HasOne
+    {
+        return $this->hasOne(Formateur::class);
+    }
+
+    public function propositions(): HasMany
+    {
+        return $this->hasMany(Proposition::class, 'propose_par_id');
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'assistant_id');
+    }
+
+    public function statistiques(): HasMany
+    {
+        return $this->hasMany(Statistique::class, 'genere_par_id');
+    }
+    
+    // Notifications received by this user (destinataire)
+    public function notificationsReceived(): HasMany
+    {
+        return $this->hasMany(Notification::class, 'destinataire_user_id', 'id');
+    }
+
+    // Notifications created/managed by this user (admin)
+    public function notificationsManaged(): HasMany
+    {
+        return $this->hasMany(Notification::class, 'admin_id', 'id');
+    }
+
+    // Schedules managed by this user (admin)
+    public function managedSchedules(): HasMany
+    {
+        return $this->hasMany(Schedule::class, 'admin_id', 'id');
+    }
+    
 }

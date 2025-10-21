@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Proposition extends Model
 {
@@ -30,4 +31,14 @@ class Proposition extends Model
         'date_proposition' => 'datetime',
         'date_traitement' => 'datetime'
     ];
+
+    public function proposePar(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'propose_par_id');
+    }
+
+    public function validePar(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'valide_par_id');
+    }
 }

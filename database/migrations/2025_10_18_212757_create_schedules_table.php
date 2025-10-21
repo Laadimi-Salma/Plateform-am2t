@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('schedules', function (Blueprint $table) {
             $table->bigIncrements('id_schedule');
-            $table->string('module_id', 100);
+            $table->unsignedBigInteger('module_id');
             $table->enum('jour', ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']);
             $table->time('heureDebut');
             $table->time('heureFin');
