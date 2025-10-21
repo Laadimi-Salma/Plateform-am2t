@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Group;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class GroupController extends Controller
 {
@@ -13,6 +14,10 @@ class GroupController extends Controller
     public function index()
     {
         //
+            $groups = Group::latest()->paginate(15);
+            return Inertia::render('Groups/GroupsList', [
+                'groups' => $groups,
+            ]);
     }
 
     /**
@@ -21,6 +26,17 @@ class GroupController extends Controller
     public function store(Request $request)
     {
         //
+            $validated = $request->validate([
+                'nomGroupe' => ['required', 'string', 'max:100'],
+                'formation_id' => ['required', 'integer', 'exists:formations,id_formation'],
+                'capacitéMax' => ['nullable', 'integer'],
+                'salle_principale' => ['nullable', 'string', 'max:255'],
+                'statut' => ['nullable', 'in:actif,complet,cloturé'],
+            ]);
+
+            Group::create($validated);
+
+            return redirect()->route('groups.index')->with('success', 'Groupe créé');
     }
 
     /**
@@ -29,6 +45,9 @@ class GroupController extends Controller
     public function show(Group $group)
     {
         //
+            return Inertia::render('Groups/GroupEdit', [
+                'group' => $group,
+            ]);
     }
 
     /**
@@ -37,6 +56,17 @@ class GroupController extends Controller
     public function update(Request $request, Group $group)
     {
         //
+            $validated = $request->validate([
+                'nomGroupe' => ['required', 'string', 'max:100'],
+                'formation_id' => ['required', 'integer', 'exists:formations,id_formation'],
+                'capacitéMax' => ['nullable', 'integer'],
+                'salle_principale' => ['nullable', 'string', 'max:255'],
+                'statut' => ['nullable', 'in:actif,complet,cloturé'],
+            ]);
+
+            $group->update($validated);
+
+            return redirect()->route('groups.index')->with('success', 'Groupe mis à jour');
     }
 
     /**
@@ -45,5 +75,7 @@ class GroupController extends Controller
     public function destroy(Group $group)
     {
         //
+            $group->delete();
+            return redirect()->route('groups.index')->with('success', 'Groupe supprimé');
     }
 }

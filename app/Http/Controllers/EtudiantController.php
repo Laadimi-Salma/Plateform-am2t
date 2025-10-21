@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Etudiant;
+use Inertia\Inertia;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class EtudiantController extends Controller
 {
@@ -12,7 +14,10 @@ class EtudiantController extends Controller
      */
     public function index()
     {
-        //
+        $etudiants = Etudiant::latest()->paginate(15);
+        return Inertia::render('Etudiants/EtudiantsList', [
+            'etudiants' => $etudiants,
+        ]);
     }
 
     /**
@@ -20,7 +25,7 @@ class EtudiantController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('Etudiants/EtudiantCreate');
     }
 
     /**
@@ -28,7 +33,23 @@ class EtudiantController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'user_id' => ['nullable', 'exists:users,id'],
+            'nom' => ['required', 'string', 'max:100'],
+            'prenom' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:255', 'unique:etudiants,email'],
+            'motDePasse' => ['nullable', 'string', 'min:6'],
+            'CIN' => ['nullable', 'string', 'max:50', 'unique:etudiants,CIN'],
+            'telephone' => ['nullable', 'string', 'max:30'],
+            'telephone_parent' => ['nullable', 'string', 'max:30'],
+            'dateNaissance' => ['nullable', 'date'],
+            'ville' => ['nullable', 'string', 'max:100'],
+            'statut' => ['nullable', 'string', 'max:50'],
+        ]);
+
+        Etudiant::create($validated);
+
+        return redirect()->route('etudiants.index')->with('success', 'Étudiant créé');
     }
 
     /**
@@ -36,7 +57,9 @@ class EtudiantController extends Controller
      */
     public function show(Etudiant $etudiant)
     {
-        //
+        return Inertia::render('Etudiants/EtudiantView', [
+            'etudiant' => $etudiant,
+        ]);
     }
 
     /**
@@ -44,7 +67,9 @@ class EtudiantController extends Controller
      */
     public function edit(Etudiant $etudiant)
     {
-        //
+        return Inertia::render('Etudiants/EtudiantEdit', [
+            'etudiant' => $etudiant,
+        ]);
     }
 
     /**
@@ -52,7 +77,23 @@ class EtudiantController extends Controller
      */
     public function update(Request $request, Etudiant $etudiant)
     {
-        //
+        $validated = $request->validate([
+            'user_id' => ['nullable', 'exists:users,id'],
+            'nom' => ['required', 'string', 'max:100'],
+            'prenom' => ['required', 'string', 'max:100'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('etudiants', 'email')->ignore($etudiant->id)],
+            'motDePasse' => ['nullable', 'string', 'min:6'],
+            'CIN' => ['nullable', 'string', 'max:50', Rule::unique('etudiants', 'CIN')->ignore($etudiant->id)],
+            'telephone' => ['nullable', 'string', 'max:30'],
+            'telephone_parent' => ['nullable', 'string', 'max:30'],
+            'dateNaissance' => ['nullable', 'date'],
+            'ville' => ['nullable', 'string', 'max:100'],
+            'statut' => ['nullable', 'string', 'max:50'],
+        ]);
+
+        $etudiant->update($validated);
+
+        return redirect()->route('etudiants.index')->with('success', 'Étudiant mis à jour');
     }
 
     /**
@@ -60,6 +101,7 @@ class EtudiantController extends Controller
      */
     public function destroy(Etudiant $etudiant)
     {
-        //
+        $etudiant->delete();
+        return redirect()->route('etudiants.index')->with('success', 'Étudiant supprimé');
     }
 }

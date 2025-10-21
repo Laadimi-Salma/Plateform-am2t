@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
+use Inertia\Inertia;
 use Illuminate\Http\Request;
 
 class PaymentController extends Controller
@@ -12,7 +13,10 @@ class PaymentController extends Controller
      */
     public function index()
     {
-        //
+        $payments = Payment::latest()->paginate(15);
+        return Inertia::render('Payments/PaymentsList', [
+            'payments' => $payments,
+        ]);
     }
 
     /**
@@ -20,7 +24,7 @@ class PaymentController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('Payments/PaymentCreate');
     }
 
     /**
@@ -28,7 +32,20 @@ class PaymentController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'etudiant_id' => ['required', 'integer', 'exists:etudiants,id'],
+            'etudiant_nom' => ['required', 'string', 'max:200'],
+            'formation_id' => ['nullable', 'integer', 'exists:formations,id_formation'],
+            'formation_nom' => ['nullable', 'string', 'max:200'],
+            'montant_total' => ['required', 'numeric'],
+            'montant_paye' => ['required', 'numeric'],
+            'montant_restant' => ['required', 'numeric'],
+            'recu_numero' => ['required', 'string', 'max:50', 'unique:payments,recu_numero'],
+        ]);
+
+        Payment::create($validated);
+
+        return redirect()->route('payments.index')->with('success', 'Paiement créé');
     }
 
     /**
@@ -44,7 +61,9 @@ class PaymentController extends Controller
      */
     public function edit(Payment $payment)
     {
-        //
+        return Inertia::render('Payments/PaymentEdit', [
+            'payment' => $payment,
+        ]);
     }
 
     /**
@@ -52,7 +71,20 @@ class PaymentController extends Controller
      */
     public function update(Request $request, Payment $payment)
     {
-        //
+        $validated = $request->validate([
+            'etudiant_id' => ['required', 'integer', 'exists:etudiants,id'],
+            'etudiant_nom' => ['required', 'string', 'max:200'],
+            'formation_id' => ['nullable', 'integer', 'exists:formations,id_formation'],
+            'formation_nom' => ['nullable', 'string', 'max:200'],
+            'montant_total' => ['required', 'numeric'],
+            'montant_paye' => ['required', 'numeric'],
+            'montant_restant' => ['required', 'numeric'],
+            'recu_numero' => ['required', 'string', 'max:50', 'unique:payments,recu_numero,' . $payment->id_paiement . ',id_paiement'],
+        ]);
+
+        $payment->update($validated);
+
+        return redirect()->route('payments.index')->with('success', 'Paiement mis à jour');
     }
 
     /**
@@ -60,6 +92,7 @@ class PaymentController extends Controller
      */
     public function destroy(Payment $payment)
     {
-        //
+        $payment->delete();
+        return redirect()->route('payments.index')->with('success', 'Paiement supprimé');
     }
 }
